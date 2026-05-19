@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de Tareas en la Nube</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .contenedor {
+            width: 85%;
+            max-width: 900px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1f3c88;
+        }
+
+        p {
+            text-align: center;
+            color: #555;
+        }
+
+        form {
+            margin-top: 25px;
+            display: grid;
+            gap: 12px;
+        }
+
+        input, textarea {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        button {
+            background: #1f3c88;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #162c63;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #1f3c88;
+            color: white;
+        }
+
+        .acciones a {
+            text-decoration: none;
+            margin-right: 10px;
+            color: #1f3c88;
+            font-weight: bold;
+        }
+
+        .completada {
+            color: green;
+            font-weight: bold;
+        }
+
+        .pendiente {
+            color: #c77d00;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <h1>Registro de Tareas en la Nube</h1>
+        <p>Aplicación personalizada con capa de aplicación y capa de base de datos en la nube.</p>
+
+        <form action="/agregar" method="POST">
+            <input type="text" name="titulo" placeholder="Título de la tarea" required>
+            <textarea name="descripcion" placeholder="Descripción de la tarea" required></textarea>
+            <button type="submit">Guardar tarea</button>
+        </form>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Título</th>
+                    <th>Descripción</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for tarea in tareas %}
+                <tr>
+                    <td>{{ tarea[0] }}</td>
+                    <td>{{ tarea[1] }}</td>
+                    <td>{{ tarea[2] }}</td>
+                    <td>
+                        {% if tarea[3] == 'Completada' %}
+                            <span class="completada">{{ tarea[3] }}</span>
+                        {% else %}
+                            <span class="pendiente">{{ tarea[3] }}</span>
+                        {% endif %}
+                    </td>
+                    <td class="acciones">
+                        <a href="/completar/{{ tarea[0] }}">Completar</a>
+                        <a href="/eliminar/{{ tarea[0] }}">Eliminar</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
